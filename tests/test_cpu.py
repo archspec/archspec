@@ -68,6 +68,7 @@ from archspec.cpu import Microarchitecture
         "linux-rocky9-zen5",
         "darwin-sequoia-m3",
         "darwin-sequoia-m4",
+        "darwin-tahoe-m5",
         "linux-spacemit-x60",
         "linux-debian13-x60",
         "linux-ubuntu22.04-ampere1",
@@ -601,7 +602,7 @@ def test_brand_string(expected_brand_string):
         ("Apple M2 Max", "m2"),
         ("Apple M4", "m4"),
         # NOTE: this must be updated when jsonschema adds M5 and newer
-        ("Apple M2000", "m4"),
+        ("Apple M2000", "m5"),
     ],
 )
 def test_sysctl_info_apple(brand_string, expected_name):
