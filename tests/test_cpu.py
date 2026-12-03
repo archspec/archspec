@@ -432,6 +432,15 @@ def test_validate_json_files(json_data, schema):
         ("bulldozer", "nvhpc", "23", "-tp bulldozer"),
         ("neoverse_n1", "nvhpc", "23", "-tp neoverse-n1"),
         ("power8le", "nvhpc", "23", "-tp pwr8"),
+        # Test ROCm llvm-amdgpu
+        ("x86_64_v3", "llvm-amdgpu", "4.1.0", "-march=x86-64-v3 -mtune=generic"),
+        ("zen3", "llvm-amdgpu", "4.1.0", "-march=znver3 -mtune=znver3"),
+        ("icelake", "llvm-amdgpu", "5.7.0", "-march=icelake-client -mtune=icelake-client"),
+        ("bulldozer", "llvm-amdgpu", "5.7.0", "-march=bdver1 -mtune=bdver1"),
+        ("arrowlake_s", "llvm-amdgpu", "6.2.0", "-march=arrowlake-s -mtune=arrowlake-s"),
+        ("zen4", "llvm-amdgpu", "6.2.0", "-march=znver4 -mtune=znver4"),
+        ("zen5", "llvm-amdgpu", "7.2.0", "-march=znver5 -mtune=znver5"),
+        ("zen6", "llvm-amdgpu", "10.1", "-march=znver6 -mtune=znver6"),
     ],
 )
 def test_optimization_flags(target_name, compiler, version, expected_flags):
@@ -449,6 +458,12 @@ def test_optimization_flags(target_name, compiler, version, expected_flags):
         ("x86_64", "nvhpc", "23"),
         ("x86_64_v2", "nvhpc", "23"),
         ("ppc64le", "nvhpc", "23"),
+        ("x86_64_v2", "llvm-amdgpu", "4.0.0"),
+        ("icelake", "llvm-amdgpu", "5.6.0"),
+        ("arrowlake", "llvm-amdgpu", "6.1.0"),
+        ("zen4", "llvm-amdgpu", "6.1.0"),
+        ("zen5", "llvm-amdgpu", "7.1.0"),
+        ("zen6", "llvm-amdgpu", "10.0"),
     ],
 )
 def test_unsupported_optimization_flags(target_name, compiler, version):
