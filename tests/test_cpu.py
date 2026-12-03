@@ -442,6 +442,18 @@ def test_validate_json_files(json_data, schema):
         ("zen4", "llvm-amdgpu", "6.2.0", "-march=znver4 -mtune=znver4"),
         ("zen5", "llvm-amdgpu", "7.2.0", "-march=znver5 -mtune=znver5"),
         ("zen6", "llvm-amdgpu", "10.1", "-march=znver6 -mtune=znver6"),
+        # Test version ranges on Apple M-series
+        ("m3", "apple-clang", "15.0.0", "-mcpu=apple-m2"),
+        ("m4", "apple-clang", "17.0.0", "-mcpu=apple-m4"),
+        ("m5", "apple-clang", "16.0.0", "-mcpu=apple-m3"),
+        ("m5", "apple-clang", "20.1.0", "-mcpu=apple-m4"),
+        ("m5", "apple-clang", "21.0.0", "-mcpu=apple-m5"),
+        ("m1", "clang", "12.0.1", "-march=armv8.4-a"),
+        ("m2", "clang", "16.0.6", "-mcpu=apple-m2"),
+        ("m4", "clang", "19.1.0", "-mcpu=apple-m4"),
+        ("m5", "clang", "15.0.7", "-mcpu=apple-m1"),
+        ("m5", "clang", "18.1.8", "-mcpu=apple-m3"),
+        ("m5", "clang", "21.1.0", "-mcpu=apple-m4"),
     ],
 )
 def test_optimization_flags(target_name, compiler, version, expected_flags):
